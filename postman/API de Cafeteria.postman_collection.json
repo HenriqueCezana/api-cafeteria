@@ -288,6 +288,43 @@
       ]
     },
     {
+      "name": "disponiveis",
+      "item": [
+        {
+          "name": "Listar bebidas disponíveis",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/disponiveis",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "disponiveis"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Listar as bebidas",
       "event": [
         {
@@ -496,6 +533,37 @@
       "request": {
         "method": "PUT",
         "header": [],
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar bebida sem Content-Type JSON",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"nome\": \"Teste Middleware\",\r\n    \"tamanhoMl\": 300,\r\n    \"preco\": 12.50,\r\n    \"quente\": true,\r\n    \"disponivel\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
         "url": {
           "raw": "{{base_url}}/bebidas",
           "host": [

@@ -6,6 +6,7 @@ import { documentacao } from './config/documentacao';
 import { registrarRequisicao } from './middlewares/registrar-requisicao';
 import { rotaNaoEncontrada } from './middlewares/rota-nao-encontrada';
 import { tratarErros } from './middlewares/tratar-erros';
+import { exigirJson } from './middlewares/exigir-json';
 
 export const app = express();
 
@@ -23,6 +24,15 @@ app.get('/docs/openapi.json', (req, res) => {
 });
 
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(documentacao));
+
+app.use('/bebidas', (req, res, next) => {
+    if (['POST', 'PUT', 'PATCH'].includes(req.method)) {
+        exigirJson(req, res, next);
+        return;
+    }
+
+    next();
+});
 
 app.use(rotas);
 

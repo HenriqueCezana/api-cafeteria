@@ -154,3 +154,12 @@ export async function buscarPorNome(
 
     return registro ? paraBebida(registro) : undefined;
 }
+
+export async function listarDisponiveis(): Promise<Bebida[]> {
+    const registros = await prisma.bebida.findMany({
+        where: { disponivel: true },
+        orderBy: { id: 'asc' }
+    });
+
+    return registros.map(paraBebida);
+}

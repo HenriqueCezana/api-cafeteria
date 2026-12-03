@@ -117,3 +117,8 @@ export async function remover(id: number): Promise<void> {
 
     await repositorio.remover(id);
 }
+
+
+export function listarDisponiveis(): Promise<Bebida[]> {
+    return repositorio.listarDisponiveis();
+}

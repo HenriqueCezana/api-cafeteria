@@ -5,6 +5,11 @@ import { metodoNaoPermitido } from '../middlewares/metodo-nao-permitido';
 const bebidasRotas = Router();
 
 bebidasRotas
+    .route('/disponiveis')
+    .get(controller.listarDisponiveis)
+    .all(metodoNaoPermitido);
+    
+bebidasRotas
     .route('/')
     .get(controller.listar)
     .post(controller.criar)

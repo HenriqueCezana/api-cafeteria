@@ -85,6 +85,12 @@ export async function listar(req: Request, res: Response): Promise<void> {
     res.status(HttpStatus.ok).json(resultado);
 }
 
+export async function listarDisponiveis(req: Request, res: Response): Promise<void> {
+    const bebidas = await servico.listarDisponiveis();
+
+    res.status(HttpStatus.ok).json(bebidas);
+}
+
 export async function buscar(req: RequisicaoComId, res: Response): Promise<void> {
     const bebida = await servico.buscar(obterId(req));
 
