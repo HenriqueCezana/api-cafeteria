@@ -1,0 +1,386 @@
+
+openapi: 3.0.3
+
+info:
+  title: API de Bebidas
+  version: 1.0.0
+  description: API RESTful para gerenciamento de bebidas de uma cafeteria.
+
+servers:
+  - url: http://localhost:3000
+    description: Ambiente de desenvolvimento
+
+tags:
+  - name: Bebidas
+    description: Cadastro e consulta de bebidas
+
+components:
+  schemas:
+    Bebida:
+      type: object
+      required: [id, nome, tamanhoMl, preco, quente, disponivel]
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 1
+        nome:
+          type: string
+          example: Café Expresso
+        tamanhoMl:
+          type: integer
+          enum: [200, 300, 500]
+          example: 200
+        preco:
+          type: number
+          format: double
+          example: 5.00
+        quente:
+          type: boolean
+          example: true
+        disponivel:
+          type: boolean
+          example: true
+        descricao:
+          type: string
+          example: Café expresso tradicional
+        origem:
+          type: string
+          example: Nacional
+
+    BebidaNova:
+      type: object
+      required: [nome, tamanhoMl, preco, quente, disponivel]
+      properties:
+        nome:
+          type: string
+          example: Cappuccino
+        tamanhoMl:
+          type: integer
+          enum: [200, 300, 500]
+          example: 300
+        preco:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
+          example: 9.50
+        quente:
+          type: boolean
+          example: true
+        disponivel:
+          type: boolean
+          default: true
+          example: true
+        descricao:
+          type: string
+          example: Café com leite vaporizado e espuma
+        origem:
+          type: string
+          example: Nacional
+
+    BebidaParcial:
+      type: object
+      properties:
+        nome:
+          type: string
+        tamanhoMl:
+          type: integer
+          enum: [200, 300, 500]
+        preco:
+          type: number
+          format: double
+          example: 12.00
+        quente:
+          type: boolean
+        disponivel:
+          type: boolean
+        descricao:
+          type: string
+        origem:
+          type: string
+
+    PaginaBebidas:
+      type: object
+      properties:
+        dados:
+          type: array
+          items:
+            $ref: '#/components/schemas/Bebida'
+        total:
+          type: integer
+          example: 10
+        pagina:
+          type: integer
+          example: 1
+        limite:
+          type: integer
+          example: 10
+
+    Erro:
+      type: object
+      required: [erro]
+      properties:
+        erro:
+          type: string
+          example: Bebida não encontrada
+
+  parameters:
+    IdBebida:
+      in: path
+      name: id
+      required: true
+      description: Identificador da bebida
+      schema:
+        type: integer
+        minimum: 1
+        example: 1
+
+  responses:
+    RequisicaoInvalida:
+      description: Parâmetro malformado ou inválido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+
+    NaoEncontrado:
+      description: Bebida não encontrada
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+
+    TipoNaoSuportado:
+      description: O corpo não foi enviado como application/json
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+
+    EntidadeInvalida:
+      description: Dados inválidos ou regra de negócio violada
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+
+    MetodoNaoPermitido:
+      description: Método HTTP não permitido
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+          example:
+            erro: Método HTTP não permitido nesta URI
+
+    Conflito:
+      description: Conflito com o estado atual ou nome de bebida duplicado
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Erro'
+
+paths:
+  /bebidas:
+    get:
+      tags: [Bebidas]
+      operationId: listarBebidas
+      summary: Lista as bebidas com filtros e paginação
+      parameters:
+        - in: query
+          name: busca
+          schema:
+            type: string
+          description: Busca pelo nome da bebida
+
+        - in: query
+          name: tamanhoMl
+          schema:
+            type: integer
+            enum: [200, 300, 500]
+
+        - in: query
+          name: precoMin
+          schema:
+            type: number
+
+        - in: query
+          name: precoMax
+          schema:
+            type: number
+
+        - in: query
+          name: disponivel
+          schema:
+            type: boolean
+
+        - in: query
+          name: ordem
+          schema:
+            type: string
+            enum: [nome, tamanhoMl, preco]
+
+        - in: query
+          name: direcao
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+
+        - in: query
+          name: pagina
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+
+        - in: query
+          name: limite
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+
+      responses:
+        '200':
+          description: Página de bebidas
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginaBebidas'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+    post:
+      tags: [Bebidas]
+      operationId: criarBebida
+      summary: Cadastra uma nova bebida
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BebidaNova'
+      responses:
+        '201':
+          description: Bebida criada
+          headers:
+            Location:
+              description: URI da nova bebida
+              schema:
+                type: string
+                example: /bebidas/11
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bebida'
+        '409':
+          $ref: '#/components/responses/Conflito'
+        '415':
+          $ref: '#/components/responses/TipoNaoSuportado'
+        '422':
+          $ref: '#/components/responses/EntidadeInvalida'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+  /bebidas/{id}:
+    parameters:
+      - $ref: '#/components/parameters/IdBebida'
+
+    get:
+      tags: [Bebidas]
+      operationId: buscarBebida
+      summary: Busca uma bebida pelo identificador
+      responses:
+        '200':
+          description: Bebida encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bebida'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+    put:
+      tags: [Bebidas]
+      operationId: substituirBebida
+      summary: Substitui uma bebida completamente
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BebidaNova'
+      responses:
+        '200':
+          description: Bebida substituída
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bebida'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+        '415':
+          $ref: '#/components/responses/TipoNaoSuportado'
+        '422':
+          $ref: '#/components/responses/EntidadeInvalida'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+    patch:
+      tags: [Bebidas]
+      operationId: atualizarBebida
+      summary: Atualiza parcialmente uma bebida
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BebidaParcial'
+      responses:
+        '200':
+          description: Bebida atualizada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bebida'
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+        '415':
+          $ref: '#/components/responses/TipoNaoSuportado'
+        '422':
+          $ref: '#/components/responses/EntidadeInvalida'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'
+
+    delete:
+      tags: [Bebidas]
+      operationId: removerBebida
+      summary: Remove uma bebida
+      responses:
+        '204':
+          description: Bebida removida sem corpo na resposta
+        '400':
+          $ref: '#/components/responses/RequisicaoInvalida'
+        '404':
+          $ref: '#/components/responses/NaoEncontrado'
+        '409':
+          $ref: '#/components/responses/Conflito'
+        '405':
+          $ref: '#/components/responses/MetodoNaoPermitido'

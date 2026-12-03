@@ -1,0 +1,512 @@
+{
+  "info": {
+    "_postman_id": "ebee7696-43cd-4b51-81ce-007d7521c281",
+    "name": "API de Cafeteria",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60076577",
+    "_collection_link": "https://go.postman.co/collection/60076577-ebee7696-43cd-4b51-81ce-007d7521c281?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "{id}",
+      "item": [
+        {
+          "name": "Buscar bebida pelo último ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Substituir Bebida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"nome\": \"Cappuccino Especial\",\r\n  \"tamanhoMl\": 500,\r\n  \"preco\": 16.5,\r\n  \"quente\": true,\r\n  \"disponivel\": true,\r\n  \"descricao\": \"Cappuccino com chocolate\",\r\n  \"origem\": \"Brasil\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir bebida disponível",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 409\", function () {",
+                  "    pm.response.to.have.status(409);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Atualizar bebida parcialmente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"preco\": 15.50,\r\n  \"descricao\": \"Cappuccino especial com chocolate e canela\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Excluir bebida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 204\", function () {",
+                  "    pm.response.to.have.status(204);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar bebida inexistente",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/9999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "9999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Buscar bebida com ID inválido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/bebidas/abc",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "abc"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Desativar Bebida",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status deve ser 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"disponivel\": false\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/bebidas/{{ultimo_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "bebidas",
+                "{{ultimo_id}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Listar as bebidas",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar uma bebida",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const resposta = pm.response.json();",
+              "",
+              "pm.environment.set(\"ultimo_id\", resposta.id);",
+              "",
+              "",
+              "pm.test(\"Status deve ser 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Macchiato de Caramelo\",\r\n  \"tamanhoMl\": 200,\r\n  \"preco\": 11.50,\r\n  \"quente\": true,\r\n  \"disponivel\": true,\r\n  \"descricao\": \"Café espresso com leite e caramelo\",\r\n  \"origem\": \"Brasil\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar bebida com preço inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 422\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Bebida Teste Preço\",\r\n  \"tamanhoMl\": 300,\r\n  \"preco\": 0,\r\n  \"quente\": true,\r\n  \"disponivel\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar bebida com nome duplicado",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 409\", function () {",
+              "    pm.response.to.have.status(409);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Café Expresso\",\r\n  \"tamanhoMl\": 200,\r\n  \"preco\": 8,\r\n  \"quente\": true,\r\n  \"disponivel\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Cadastrar bebida com tamanho inválido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 422\", function () {",
+              "    pm.response.to.have.status(422);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"nome\": \"Bebida Tamanho Inválido\",\r\n  \"tamanhoMl\": 400,\r\n  \"preco\": 10,\r\n  \"quente\": true,\r\n  \"disponivel\": true\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Método não permitido",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status deve ser 405\", function () {",
+              "    pm.response.to.have.status(405);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/bebidas",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "bebidas"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

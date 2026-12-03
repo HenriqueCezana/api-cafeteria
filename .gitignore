@@ -1,0 +1,28 @@
+# Variáveis de ambiente
+.env
+
+# Dependências
+node_modules/
+
+# Prisma Client gerado
+/src/generated/prisma/
+
+# Arquivos compilados
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Arquivos do sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Configurações de ferramentas de IA
+.agents/
+.claude/
+.windsurf/
+
+# Arquivos de configuração de ferramentas
+skills-lock.json
